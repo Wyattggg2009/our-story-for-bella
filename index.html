@@ -34,6 +34,50 @@
     footer{border-top:1px solid var(--line);padding:25px 24px 32px;color:#91a095;display:flex;justify-content:center;gap:22px;font-size:.55rem;letter-spacing:.16em}.heart{color:var(--gold);font-size:1rem}
     .overlay{position:fixed;inset:0;z-index:5;background:rgba(2,11,8,.82);backdrop-filter:blur(9px);display:grid;place-items:center;padding:18px;overflow-y:auto}.overlay[hidden]{display:none}.dialog{width:min(680px,100%);max-height:calc(100vh - 36px);overflow:auto;position:relative;border:1px solid rgba(223,194,137,.32);background:radial-gradient(ellipse at 50% 0,rgba(196,158,92,.17),transparent 48%),#10271f;padding:clamp(25px,5vw,52px);box-shadow:0 25px 90px rgba(0,0,0,.5)}.close{position:absolute;right:15px;top:12px;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--cream);font-size:1.4rem}.modal-meta{display:flex;align-items:center;gap:12px;color:var(--gold);font-size:.58rem;letter-spacing:.17em}.rule{height:1px;flex:1;background:var(--line)}.modal-symbol{font-family:var(--serif);font-size:3rem;color:var(--gold2);margin:35px 0 14px}.dialog h2{font-size:clamp(2.8rem,6vw,4rem);margin:10px 0 25px}.body-copy p,.letter-copy p{color:#c5d0c4;font-size:.94rem;line-height:1.9;margin:0 0 16px}.memory{margin-top:28px;border-left:2px solid var(--gold);background:rgba(218,184,120,.07);padding:15px 18px;color:var(--gold2);font-size:.72rem;letter-spacing:.08em;line-height:1.7}.actions{display:flex;justify-content:space-between;gap:12px;margin-top:32px;padding-top:22px;border-top:1px solid var(--line)}.secondary{background:transparent;color:var(--muted);border:1px solid var(--line)}.secondary:disabled{opacity:.3;cursor:not-allowed}.actions .primary{padding:13px 16px}.letter-title{font-size:3.2rem!important}.letter-copy{margin-top:28px}.signoff{font-family:var(--serif);font-size:1.5rem;line-height:1.6;margin-top:28px}.signoff span{color:var(--gold)}.signoff strong{font-family:var(--sans);font-size:.75rem;letter-spacing:.15em}
     .locked{overflow:hidden}
+
+    /* Version 0.2 — full-screen cinematic chapter scenes */
+    .chapter-overlay{padding:0;background:#020b08;backdrop-filter:none}
+    .chapter-dialog{width:100%;max-width:none;height:100%;max-height:100vh;border:0;border-radius:0;padding:clamp(34px,7vw,92px) max(24px,calc((100vw - 930px)/2));display:flex;flex-direction:column;justify-content:center;background:radial-gradient(ellipse at 50% 18%,rgba(207,174,111,.16),transparent 38%),linear-gradient(145deg,#102a22 0%,#071711 58%,#0d2119 100%);overflow-y:auto;isolation:isolate;box-shadow:none}
+    .scene-light{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.9;background:radial-gradient(ellipse at 50% 30%,rgba(223,192,130,.17),transparent 28%),radial-gradient(ellipse at 82% 72%,rgba(38,105,74,.18),transparent 38%),radial-gradient(ellipse at 12% 85%,rgba(35,88,70,.18),transparent 36%)}
+    .scene-light:before,.scene-light:after{content:"";position:absolute;border:1px solid rgba(224,198,148,.16);border-radius:50%;width:min(68vw,720px);height:min(68vw,720px);left:50%;top:48%;transform:translate(-50%,-50%) scaleY(.52);box-shadow:0 0 90px rgba(218,184,120,.05)}
+    .scene-light:after{width:min(92vw,980px);height:min(92vw,980px);border-color:rgba(224,198,148,.08)}
+    .chapter-overlay[data-scene="classroom"] .scene-light{background:radial-gradient(ellipse at 50% 28%,rgba(229,187,117,.23),transparent 34%),linear-gradient(180deg,rgba(55,83,67,.1),transparent)}
+    .chapter-overlay[data-scene="first-moments"] .scene-light{background:radial-gradient(ellipse at 70% 35%,rgba(218,173,129,.22),transparent 35%),radial-gradient(ellipse at 20% 85%,rgba(55,110,78,.2),transparent 42%)}
+    .chapter-overlay[data-scene="homecoming"] .scene-light{background:radial-gradient(ellipse at 50% 22%,rgba(174,123,82,.22),transparent 30%),radial-gradient(ellipse at 80% 75%,rgba(83,57,99,.2),transparent 40%)}
+    .chapter-overlay[data-scene="funny"] .scene-light{background:radial-gradient(ellipse at 50% 38%,rgba(202,189,117,.2),transparent 30%),radial-gradient(ellipse at 20% 80%,rgba(51,121,91,.18),transparent 38%)}
+    .chapter-overlay[data-scene="anniversary"] .scene-light{background:radial-gradient(ellipse at 50% 30%,rgba(230,197,133,.25),transparent 34%),radial-gradient(ellipse at 50% 100%,rgba(48,107,76,.2),transparent 42%)}
+    .chapter-overlay[data-scene="first-kiss"] .scene-light{background:radial-gradient(ellipse at 50% 34%,rgba(225,190,133,.27),transparent 32%),radial-gradient(ellipse at 15% 85%,rgba(44,105,76,.2),transparent 40%)}
+    .chapter-overlay[data-scene="support"] .scene-light{background:radial-gradient(ellipse at 50% 25%,rgba(185,174,131,.19),transparent 34%),radial-gradient(ellipse at 50% 90%,rgba(38,113,82,.24),transparent 42%)}
+    .chapter-overlay[data-scene="christmas"] .scene-light{background:radial-gradient(ellipse at 50% 30%,rgba(236,205,145,.25),transparent 35%),radial-gradient(ellipse at 78% 80%,rgba(44,126,83,.23),transparent 40%)}
+    .chapter-dialog > :not(.scene-light):not(.close){position:relative;z-index:1}
+    .chapter-dialog > .close{position:absolute;z-index:4;right:clamp(18px,4vw,48px);top:clamp(18px,4vw,42px);background:rgba(3,15,10,.28);width:46px;height:46px}
+    .cinema-progress{width:min(780px,100%);margin:0 auto clamp(34px,6vh,68px);display:flex;align-items:center;gap:20px;color:#c9bd9f;font-size:.58rem;letter-spacing:.18em}
+    .cinema-progress-track{height:2px;background:rgba(255,255,255,.13);flex:1;overflow:hidden}
+    .cinema-progress-track i{height:100%;width:12.5%;display:block;background:linear-gradient(90deg,#b99352,#f0dca8);transition:width .45s ease}
+    .chapter-dialog .modal-meta,.chapter-dialog #modalEyebrow,.chapter-dialog .modal-symbol,.chapter-dialog h2,.chapter-dialog .body-copy,.chapter-dialog .memory,.chapter-dialog .actions{width:min(780px,100%);margin-left:auto;margin-right:auto}
+    .chapter-dialog .modal-meta{font-size:.63rem}
+    .chapter-dialog .modal-symbol{font-size:clamp(3.2rem,7vw,5rem);margin-top:clamp(28px,5vh,54px);margin-bottom:18px;text-shadow:0 0 32px rgba(231,205,149,.28)}
+    .chapter-dialog #modalEyebrow{margin-bottom:12px}
+    .chapter-dialog h2{font-size:clamp(3.2rem,7vw,6.4rem);letter-spacing:-.045em;margin-top:0;margin-bottom:clamp(24px,4vh,40px);max-width:780px}
+    .chapter-dialog .body-copy{max-width:780px}
+    .chapter-dialog .body-copy p{font-family:var(--serif);font-size:clamp(1.12rem,2vw,1.42rem);line-height:1.75;color:#d7ddcf;max-width:740px}
+    .chapter-dialog .memory{max-width:780px;margin-top:20px}
+    .chapter-dialog .actions{margin-top:clamp(28px,5vh,54px);padding-top:22px}
+    #chapterModal.opening .chapter-dialog{animation:cinemaIn .72s cubic-bezier(.2,.75,.25,1) both}
+    #chapterModal.opening .cinema-progress{animation:riseIn .65s .12s both}
+    #chapterModal.opening .modal-symbol{animation:riseIn .8s .2s both}
+    #chapterModal.opening #modalEyebrow{animation:riseIn .7s .28s both}
+    #chapterModal.opening #modalTitle{animation:riseIn .85s .34s both}
+    #chapterModal.opening .body-copy p{animation:riseIn .75s both}
+    #chapterModal.opening .body-copy p:nth-child(1){animation-delay:.45s}
+    #chapterModal.opening .body-copy p:nth-child(2){animation-delay:.58s}
+    #chapterModal.opening .body-copy p:nth-child(3){animation-delay:.71s}
+    #chapterModal.opening .memory{animation:riseIn .75s .78s both}
+    #chapterModal.opening .actions{animation:riseIn .7s .88s both}
+    @keyframes cinemaIn{from{opacity:0;filter:blur(8px);transform:scale(1.025)}to{opacity:1;filter:blur(0);transform:scale(1)}}
+    @keyframes riseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+    .chapter-dialog .actions .primary{min-width:185px}
+    @media(max-width:600px){.chapter-dialog{padding:76px 22px 30px;justify-content:flex-start}.chapter-dialog > .close{right:16px;top:16px;width:40px;height:40px}.cinema-progress{margin:6px auto 34px;font-size:.48rem;gap:12px}.chapter-dialog .modal-symbol{margin-top:36px}.chapter-dialog h2{font-size:clamp(2.8rem,13vw,4rem)}.chapter-dialog .body-copy p{font-size:1.08rem;line-height:1.72}.chapter-dialog .actions{margin-top:30px}.chapter-dialog .actions .primary{min-width:0}}
     @media(max-width:850px){.hero{min-height:560px;gap:3%}.hero-art{height:380px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.intro{grid-template-columns:70px 1fr}.side-note{display:none}}
     @media(max-width:600px){.topbar{height:65px;padding:0 18px}.top-note{display:none}.shell{width:calc(100% - 36px)}.hero{display:flex;flex-direction:column;align-items:stretch;gap:28px;padding:58px 0 55px}.hero-copy{order:0}.hero-art{order:1;height:320px}.hero h1{font-size:clamp(4rem,18vw,5.8rem)}.intro{grid-template-columns:1fr;gap:12px;padding:48px 0 60px}.intro h2{font-size:3.1rem}.number{font-size:1.8rem}.chapters{padding:75px 0}.heading{display:block}.heading h2{font-size:3.2rem}.progress{width:100%;margin-top:26px}.grid{gap:10px}.chapter{min-height:235px;padding:14px 12px}.card-title{font-size:1.35rem}.card-short{font-size:.65rem}.card-top,.card-bottom{font-size:.43rem}.final{padding-bottom:65px}.final-card{padding:55px 16px}.final h2{font-size:2.9rem}footer{gap:10px;font-size:.43rem}.dialog{padding:28px 22px}.actions button{font-size:.62rem;padding-inline:11px}.body-copy p,.letter-copy p{font-size:.84rem}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
@@ -72,10 +116,12 @@
       <div class="final-card"><div class="star">✦</div><p class="eyebrow">ONE THING TO REMEMBER</p><h2>More than anything,<br><em>I hope you know…</em></h2><p class="final-line">You are loved.</p><button class="text-button" id="openLetterButton" type="button">Read the Christmas letter ↗</button></div>
     </section>
   </main>
-  <footer><span>MADE FOR BELLA</span><span class="heart">♡</span><span>BY WYATT · VERSION 0.1</span></footer>
+  <footer><span>MADE FOR BELLA</span><span class="heart">♡</span><span>BY WYATT · VERSION 0.2</span></footer>
 
-  <div class="overlay" id="chapterModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
-    <article class="dialog" tabindex="-1">
+  <div class="overlay chapter-overlay" id="chapterModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <article class="dialog chapter-dialog" tabindex="-1">
+      <div class="scene-light" aria-hidden="true"></div>
+      <div class="cinema-progress" aria-hidden="true"><span id="cinemaProgressText">CHAPTER 01 / 08</span><div class="cinema-progress-track"><i id="cinemaProgressBar"></i></div></div>
       <button class="close" type="button" aria-label="Close chapter">×</button>
       <div class="modal-meta"><span id="modalNumber">CHAPTER 01</span><span class="rule"></span><span>OUR STORY</span></div>
       <div class="modal-symbol" id="modalSymbol" aria-hidden="true">✧</div>
@@ -115,7 +161,7 @@
     const key = "our-story-bella-opened-v1";
     let opened = new Set();
     try { const saved = JSON.parse(localStorage.getItem(key) || "[]"); if (Array.isArray(saved)) opened = new Set(saved.filter(n => Number.isInteger(n) && n >= 0 && n < chapters.length)); } catch (_) {}
-    let current = 0, previousFocus = null, audio = null;
+    let current = 0, previousFocus = null, audio = null, musicGain = null, musicNodes = [], soundOn = false;
     const chapterModal = $("chapterModal"), letterModal = $("letterModal");
     function updateProgress() {
       $("progressText").textContent = opened.size + " OF " + chapters.length + " OPENED";
@@ -139,11 +185,26 @@
       });
       updateProgress();
     }
-    function show(modal) { previousFocus = document.activeElement; modal.hidden = false; document.body.classList.add("locked"); modal.querySelector(".close").focus(); }
-    function hide(modal) { modal.hidden = true; if (chapterModal.hidden && letterModal.hidden) document.body.classList.remove("locked"); if (previousFocus && previousFocus.focus) previousFocus.focus(); }
+    function show(modal) {
+      if (modal.hidden) previousFocus = document.activeElement;
+      modal.hidden = false;
+      if (modal === chapterModal) { modal.classList.remove("opening"); void modal.offsetWidth; modal.classList.add("opening"); }
+      document.body.classList.add("locked");
+      modal.querySelector(".close").focus();
+    }
+    function hide(modal) {
+      modal.hidden = true;
+      modal.classList.remove("opening");
+      if (chapterModal.hidden && letterModal.hidden) document.body.classList.remove("locked");
+      if (previousFocus && previousFocus.focus) previousFocus.focus();
+    }
     function openChapter(index) {
       if (index < 0 || index >= chapters.length) return;
       current = index; const c = chapters[index]; opened.add(index);
+      const scenes = ["classroom","first-moments","homecoming","funny","anniversary","first-kiss","support","christmas"];
+      chapterModal.dataset.scene = scenes[index];
+      $("cinemaProgressText").textContent = "CHAPTER " + c.number + " / 08";
+      $("cinemaProgressBar").style.width = (((index + 1) / chapters.length) * 100) + "%";
       try { localStorage.setItem(key,JSON.stringify(Array.from(opened))); } catch (_) {}
       renderCards(); $("modalNumber").textContent = "CHAPTER " + c.number; $("modalEyebrow").textContent = c.eyebrow; $("modalTitle").textContent = c.title; $("modalSymbol").textContent = c.symbol;
       const body = $("modalBody"); body.replaceChildren();
@@ -157,7 +218,7 @@
       letter.forEach(text => { const p = document.createElement("p"); p.textContent = text; content.append(p); });
       show(letterModal);
     }
-    $("beginButton").addEventListener("click",() => $("intro").scrollIntoView({behavior:"smooth",block:"start"}));
+    $("beginButton").addEventListener("click",() => openChapter(0));
     $("openLetterButton").addEventListener("click",openLetter);
     chapterModal.querySelector(".close").addEventListener("click",() => hide(chapterModal));
     letterModal.querySelector(".close").addEventListener("click",() => hide(letterModal));
@@ -166,17 +227,56 @@
     $("prevChapter").addEventListener("click",() => openChapter(current - 1));
     $("nextChapter").addEventListener("click",() => { if (current === chapters.length - 1) { hide(chapterModal); $("final-note").scrollIntoView({behavior:"smooth"}); } else openChapter(current + 1); });
     document.addEventListener("keydown",e => { if (e.key === "Escape") { if (!letterModal.hidden) hide(letterModal); else if (!chapterModal.hidden) hide(chapterModal); } });
-    function chime() {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext; if (!AudioContextClass) return;
-      if (!audio) audio = new AudioContextClass(); if (audio.state === "suspended") audio.resume().catch(() => {});
-      const now = audio.currentTime;
-      [523.25,659.25,783.99].forEach((frequency,i) => {
-        const osc = audio.createOscillator(), gain = audio.createGain(); osc.type = "sine"; osc.frequency.value = frequency;
-        gain.gain.setValueAtTime(.0001,now+i*.16); gain.gain.exponentialRampToValueAtTime(.035,now+i*.16+.04); gain.gain.exponentialRampToValueAtTime(.0001,now+i*.16+.7);
-        osc.connect(gain).connect(audio.destination); osc.start(now+i*.16); osc.stop(now+i*.16+.75);
+    function buildSoundscape() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return false;
+      if (audio) return true;
+      audio = new AudioContextClass();
+      musicGain = audio.createGain();
+      musicGain.gain.value = 0;
+      musicGain.connect(audio.destination);
+      const notes = [130.81,164.81,196.00,261.63];
+      notes.forEach((frequency,index) => {
+        const oscillator = audio.createOscillator();
+        const voice = audio.createGain();
+        oscillator.type = index === 0 ? "sine" : "triangle";
+        oscillator.frequency.value = frequency;
+        voice.gain.value = index === 0 ? .30 : .12;
+        oscillator.connect(voice).connect(musicGain);
+        oscillator.start();
+        musicNodes.push(oscillator);
       });
+      return true;
     }
-    $("soundToggle").addEventListener("click",() => { chime(); $("soundToggle").title = "Play a gentle chime"; $("soundToggle").setAttribute("aria-label","Play a gentle chime"); });
+    async function setSoundscape(enabled) {
+      if (enabled) {
+        if (!buildSoundscape()) {
+          $("soundToggle").textContent = "×";
+          $("soundToggle").title = "This browser does not support audio";
+          return;
+        }
+        try { if (audio.state === "suspended") await audio.resume(); } catch (_) {}
+        musicGain.gain.cancelScheduledValues(audio.currentTime);
+        musicGain.gain.setTargetAtTime(.018, audio.currentTime, .9);
+        soundOn = true;
+        $("soundToggle").textContent = "♫";
+        $("soundToggle").classList.add("sound-on");
+        $("soundToggle").title = "Turn ambient sound off";
+        $("soundToggle").setAttribute("aria-label","Turn ambient sound off");
+      } else if (audio && musicGain) {
+        musicGain.gain.cancelScheduledValues(audio.currentTime);
+        musicGain.gain.setTargetAtTime(0, audio.currentTime, .25);
+        soundOn = false;
+        $("soundToggle").classList.remove("sound-on");
+        $("soundToggle").title = "Turn ambient sound on";
+        $("soundToggle").setAttribute("aria-label","Turn ambient sound on");
+      } else {
+        soundOn = false;
+        $("soundToggle").title = "Turn ambient sound on";
+        $("soundToggle").setAttribute("aria-label","Turn ambient sound on");
+      }
+    }
+    $("soundToggle").addEventListener("click",() => setSoundscape(!soundOn));
     renderCards();
   })();
   </script>

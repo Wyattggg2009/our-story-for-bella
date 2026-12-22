@@ -1,6 +1,6 @@
 # Our Story — Christmas experience for Bella
 
-**Version:** 0.1  
+**Version:** 0.2  
 **Built by:** Wyatt  
 **Hosting:** GitHub Pages  
 **Technology:** HTML, CSS, and JavaScript
@@ -16,22 +16,23 @@ A browser-only, mobile-friendly story experience made from real memories shared 
 
 The website entry point is `index.html` in the repository root.
 
-## Included in version 0.1
+## Version 0.2
 
-- Cinematic green-and-gold opening screen.
-- Eight interactive story chapters.
-- Chapter progress saved in the visitor's browser.
-- A personal Christmas letter reveal.
-- Responsive layout for phones, tablets, and computers.
-- Optional gentle synthesized chime; no audio plays until the sound button is pressed.
-
-## Personalize the story
-
-The chapter text and letter are currently in the page's JavaScript near the bottom of `index.html`. Edit the text carefully to keep the story accurate. Future versions can separate the story into editable content files and add an admin dashboard.
+- Full-screen cinematic chapter scenes.
+- Scene-specific ambient lighting and film-style transitions.
+- Staged text reveals and chapter progress indicator.
+- Optional original ambient sound layer, started only by the visitor.
+- The opening button now begins the first chapter directly.
+- Mobile-friendly full-screen chapter layout.
+- Version 0.1 chapter content, progress tracking, and Christmas letter retained.
 
 ## Privacy
 
 GitHub Pages serves a public website. Anyone with the site address can view its contents. Do not upload private photos, voice recordings, or intimate messages to this repository unless you are comfortable making them public. A password field implemented only in browser JavaScript would not make public files private.
+
+## Personalize the story
+
+The chapter text and letter are currently in the page's JavaScript near the bottom of `index.html`. Edit the text carefully to keep the story accurate. Future versions can separate the story into editable content files and add a private admin editor using protected storage.
 
 ## Before sharing the gift
 
